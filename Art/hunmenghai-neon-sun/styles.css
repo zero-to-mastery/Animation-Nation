@@ -1,0 +1,115 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  background: #0d0221;
+}
+
+.scene {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background: linear-gradient(to bottom, #0d0221 0%, #2a0845 45%, #6b1b6e 60%);
+  overflow: hidden;
+}
+
+/* Sun */
+.sun-glow {
+  position: absolute;
+  top: 12%;
+  left: 50%;
+  width: min(55vmin, 400px);
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  animation: pulse 3s ease-in-out infinite;
+}
+
+.sun {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: linear-gradient(
+    to bottom,
+    #fff200 0%,
+    #ff9a00 35%,
+    #ff2a8a 70%,
+    #b300ff 100%
+  );
+  /* top half solid, bottom half cut into moving stripes */
+  -webkit-mask-image: linear-gradient(#000, #000),
+    repeating-linear-gradient(to bottom, #000 0 14px, transparent 14px 24px);
+  mask-image: linear-gradient(#000, #000),
+    repeating-linear-gradient(to bottom, #000 0 14px, transparent 14px 24px);
+  -webkit-mask-size: 100% 50%, 100% 24px;
+  mask-size: 100% 50%, 100% 24px;
+  -webkit-mask-repeat: no-repeat, repeat-y;
+  mask-repeat: no-repeat, repeat-y;
+  -webkit-mask-position: 0 0, 0 0;
+  mask-position: 0 0, 0 0;
+  animation: stripes 1.5s linear infinite;
+}
+
+@keyframes stripes {
+  to {
+    -webkit-mask-position: 0 0, 0 24px;
+    mask-position: 0 0, 0 24px;
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 20px #ff2a8a) drop-shadow(0 0 60px #ff2a8a88);
+  }
+  50% {
+    filter: drop-shadow(0 0 40px #ff9a00) drop-shadow(0 0 120px #ff2a8acc);
+  }
+}
+
+/* Floor */
+.floor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 40%;
+  background: #0d0221;
+  border-top: 3px solid #ff2a8a;
+  box-shadow: 0 -8px 40px #ff2a8a;
+  overflow: hidden;
+  perspective: 250px;
+}
+
+.grid {
+  position: absolute;
+  top: 0;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background-image: linear-gradient(#00e5ff 2px, transparent 2px),
+    linear-gradient(90deg, #00e5ff 2px, transparent 2px);
+  background-size: 60px 60px;
+  transform-origin: 50% 0;
+  transform: rotateX(60deg);
+  animation: drive 1s linear infinite;
+}
+
+@keyframes drive {
+  to {
+    background-position: 0 60px;
+  }
+}
+
+.floor::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, #0d0221 0%, transparent 40%);
+  pointer-events: none;
+}
