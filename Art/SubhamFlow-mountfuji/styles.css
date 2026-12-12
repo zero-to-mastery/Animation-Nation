@@ -1,0 +1,662 @@
+* {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow: hidden;
+      background: #070a14;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .scene {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 74% 34%, rgba(255, 237, 213, 0.95) 0%, rgba(253, 186, 116, 0.55) 10%, rgba(244, 114, 182, 0.25) 26%, transparent 54%),
+        linear-gradient(180deg,
+          #0c142c 0%,
+          #1d2d58 24%,
+          #474973 45%,
+          #8f5d76 62%,
+          #d98a6c 74%,
+          #f3b88c 79%,
+          #161926 80%,
+          #090b12 100%
+        );
+    }
+
+    .scene::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, transparent 58%, rgba(4, 6, 14, 0.55) 100%);
+      pointer-events: none;
+      z-index: 30;
+    }
+
+    .sun-disc {
+      position: absolute;
+      right: 23%;
+      top: 29%;
+      width: 86px;
+      height: 86px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffffff 15%, #fef3c7 55%, rgba(251, 146, 60, 0.2) 100%);
+      box-shadow:
+        0 0 45px 15px rgba(254, 240, 138, 0.7),
+        0 0 120px 45px rgba(249, 115, 22, 0.45);
+      z-index: 1;
+    }
+
+    .sun-rays {
+      position: absolute;
+      right: 12%;
+      top: 12%;
+      width: 520px;
+      height: 520px;
+      background: conic-gradient(
+        from 205deg at 64% 38%,
+        transparent 0deg,
+        rgba(254, 215, 170, 0.14) 14deg,
+        transparent 28deg,
+        rgba(253, 186, 116, 0.18) 44deg,
+        transparent 62deg,
+        rgba(254, 240, 138, 0.12) 78deg,
+        transparent 95deg
+      );
+      filter: blur(14px);
+      pointer-events: none;
+      z-index: 2;
+      animation: rays-breathe 7s ease-in-out infinite alternate;
+    }
+
+    .cloud-layer {
+      position: absolute;
+      border-radius: 999px;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 16% 66%, rgba(70, 77, 111, 0.3) 0 15%, transparent 39%),
+        radial-gradient(ellipse at 28% 42%, rgba(255, 223, 215, 0.54) 0 18%, transparent 45%),
+        radial-gradient(ellipse at 45% 58%, rgba(243, 190, 181, 0.48) 0 23%, transparent 50%),
+        radial-gradient(ellipse at 65% 42%, rgba(255, 229, 211, 0.55) 0 18%, transparent 46%),
+        radial-gradient(ellipse at 82% 66%, rgba(128, 92, 113, 0.26) 0 14%, transparent 38%);
+      box-shadow: inset 0 -7px 10px rgba(94, 65, 94, 0.14);
+      filter: blur(4px);
+    }
+
+    .cloud-far-1 {
+      top: 17%;
+      left: -15%;
+      width: 340px;
+      height: 56px;
+      animation: drift-right 65s linear infinite;
+      z-index: 2;
+    }
+
+    .cloud-far-2 {
+      top: 26%;
+      left: -25%;
+      width: 460px;
+      height: 72px;
+      opacity: 0.8;
+      animation: drift-right 85s linear infinite -24s;
+      z-index: 2;
+    }
+
+    .lenticular-cloud {
+      position: absolute;
+      left: 50%;
+      top: 22%;
+      width: min(260px, 34vw);
+      height: 24px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(255, 247, 237, 0.72) 0%, rgba(253, 186, 116, 0.35) 55%, transparent 78%);
+      box-shadow: 0 -7px 14px rgba(254, 215, 170, 0.35);
+      filter: blur(4px);
+      z-index: 5;
+      animation: lenticular-hover 9s ease-in-out infinite alternate;
+    }
+
+    .fuji-container {
+      position: absolute;
+      left: 50%;
+      bottom: 20%;
+      width: min(1040px, 126vw);
+      height: min(510px, 58vh);
+      transform: translateX(-50%);
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .fuji-body {
+      position: absolute;
+      inset: 0;
+      clip-path: polygon(
+        50% 6%,
+        53.5% 9%,
+        59% 23%,
+        66% 42%,
+        72% 55%,
+        74.5% 56.5%,
+        81% 72%,
+        91% 90%,
+        100% 100%,
+        0% 100%,
+        9% 90%,
+        20% 70%,
+        29% 48%,
+        38% 27%,
+        45.5% 10%
+      );
+      background:
+        repeating-conic-gradient(
+          from 155deg at 50% 4%,
+          rgba(15, 23, 42, 0.28) 0deg,
+          transparent 2.4deg,
+          rgba(255, 255, 255, 0.05) 4.5deg,
+          transparent 7deg
+        ),
+        linear-gradient(
+          98deg,
+          #19223c 0%,
+          #28365b 36%,
+          #474c74 51%,
+          #8c5e74 64%,
+          #c97b63 79%,
+          #eba37a 94%
+        );
+    }
+
+    .fuji-base-mist {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 36%;
+      background: linear-gradient(
+        180deg,
+        transparent 0%,
+        rgba(243, 184, 140, 0.28) 55%,
+        rgba(254, 215, 170, 0.55) 100%
+      );
+      filter: blur(8px);
+    }
+
+    .fuji-snow {
+      position: absolute;
+      top: 6%;
+      left: 50%;
+      width: 46%;
+      height: 45%;
+      transform: translateX(-50%);
+      clip-path: polygon(
+        50% 0%,
+        57.5% 6.5%,
+        66% 29%,
+        74% 52%,
+        81% 70%,
+        75% 66%,
+        70% 80%,
+        65% 68%,
+        60% 85%,
+        55% 70%,
+        50% 89%,
+        45% 71%,
+        39% 84%,
+        34% 68%,
+        28% 79%,
+        23% 65%,
+        17% 72%,
+        25% 50%,
+        34% 28%,
+        42% 8%
+      );
+      background:
+        linear-gradient(
+          96deg,
+          #93b4db 0%,
+          #dbeafe 42%,
+          #ffffff 52%,
+          #ffedd5 72%,
+          #fdba74 96%
+        );
+      filter: drop-shadow(0 6px 10px rgba(15, 23, 42, 0.35));
+    }
+
+    .ridge-far {
+      position: absolute;
+      left: -4%;
+      right: -4%;
+      bottom: 19.5%;
+      height: 11%;
+      background: linear-gradient(180deg, #273252 0%, #182036 100%);
+      clip-path: polygon(
+        0% 100%, 0% 48%, 11% 32%, 22% 54%, 35% 28%,
+        49% 52%, 63% 26%, 77% 48%, 89% 30%, 100% 46%, 100% 100%
+      );
+      z-index: 4;
+    }
+
+    .valley-mist {
+      position: absolute;
+      left: -5%;
+      right: -5%;
+      bottom: 18%;
+      height: 44px;
+      background: linear-gradient(90deg, rgba(253, 186, 116, 0.2), rgba(255, 237, 213, 0.42), rgba(244, 114, 182, 0.25));
+      filter: blur(12px);
+      z-index: 5;
+      animation: mist-sway 14s ease-in-out infinite alternate;
+    }
+
+    .ridge-near {
+      position: absolute;
+      left: -4%;
+      right: -4%;
+      bottom: 17%;
+      height: 8%;
+      background: linear-gradient(180deg, #131929 0%, #0b0f19 100%);
+      clip-path: polygon(
+        0% 100%, 0% 60%, 15% 42%, 31% 65%, 47% 38%,
+        64% 62%, 81% 40%, 93% 58%, 100% 45%, 100% 100%
+      );
+      z-index: 6;
+    }
+
+    .viaduct-zone {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 9.5%;
+      height: 108px;
+      z-index: 8;
+    }
+
+    .wire-top {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 10px;
+      height: 1.5px;
+      background: rgba(226, 232, 240, 0.35);
+    }
+
+    .wire-bottom {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 22px;
+      height: 1px;
+      background: rgba(148, 163, 184, 0.25);
+    }
+
+    .gantry {
+      position: absolute;
+      bottom: 24px;
+      width: 6px;
+      height: 84px;
+      background: linear-gradient(90deg, #334155, #64748b, #1e293b);
+    }
+
+    .gantry::before {
+      content: "";
+      position: absolute;
+      top: 8px;
+      left: -18px;
+      width: 28px;
+      height: 3px;
+      background: #475569;
+    }
+
+    .gantry::after {
+      content: "";
+      position: absolute;
+      top: 19px;
+      left: -12px;
+      width: 20px;
+      height: 2px;
+      background: #64748b;
+    }
+
+    .g1 { left: 16%; }
+    .g2 { left: 50%; }
+    .g3 { left: 84%; }
+
+    .viaduct-wall {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 24px;
+      background: linear-gradient(180deg, #475569 0%, #334155 22%, #1e293b 75%, #0f172a 100%);
+      border-top: 2px solid #94a3b8;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.75);
+    }
+
+    .viaduct-wall::after {
+      content: "";
+      position: absolute;
+      inset: 4px 0 0 0;
+      background-image: repeating-linear-gradient(
+        90deg,
+        rgba(15, 23, 42, 0.55) 0px,
+        rgba(15, 23, 42, 0.55) 2px,
+        transparent 2px,
+        transparent 68px
+      );
+    }
+
+    .shinkansen-train {
+      position: absolute;
+      bottom: 22px;
+      left: -820px;
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      z-index: 10;
+      animation: train-pass 4.8s cubic-bezier(0.25, 0.08, 0.25, 1) infinite;
+    }
+
+    .speed-wake {
+      position: absolute;
+      left: -140px;
+      bottom: 6px;
+      width: 150px;
+      height: 16px;
+      background: linear-gradient(90deg, transparent, rgba(224, 242, 254, 0.28), rgba(255, 255, 255, 0.5));
+      filter: blur(4px);
+    }
+
+    .coach {
+      position: relative;
+      height: 31px;
+      background: linear-gradient(
+        180deg,
+        #ffffff 0%,
+        #f8fafc 45%,
+        #cbd5e1 82%,
+        #64748b 100%
+      );
+      box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.5),
+        inset 0 2px 3px rgba(255, 255, 255, 0.9);
+    }
+
+    .coach::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 7px;
+      height: 5px;
+      background: linear-gradient(
+        180deg,
+        #0369a1 0%,
+        #0369a1 55%,
+        transparent 55%,
+        transparent 72%,
+        #0284c7 72%,
+        #0284c7 100%
+      );
+    }
+
+    .coach::after {
+      content: "";
+      position: absolute;
+      top: 9px;
+      left: 12px;
+      right: 12px;
+      height: 6px;
+      background-image: repeating-linear-gradient(
+        90deg,
+        #fef08a 0px,
+        #fde047 6px,
+        #1e293b 6px,
+        #1e293b 13px
+      );
+      border-radius: 1px;
+      box-shadow: 0 0 6px rgba(254, 240, 138, 0.45);
+    }
+
+    .coach.passenger {
+      width: 146px;
+      border-radius: 3px 3px 2px 2px;
+    }
+
+    .bellows {
+      width: 4px;
+      height: 27px;
+      background: #1e293b;
+      border-radius: 1px;
+    }
+
+    .coach.lead-nose {
+      width: 195px;
+      border-radius: 3px 130px 6px 2px / 3px 28px 6px 2px;
+      background: linear-gradient(
+        180deg,
+        #ffffff 0%,
+        #f1f5f9 52%,
+        #cbd5e1 85%,
+        #64748b 100%
+      );
+    }
+
+    .coach.lead-nose::after {
+      right: 68px;
+    }
+
+    .cockpit-glass {
+      position: absolute;
+      top: 7px;
+      right: 42px;
+      width: 24px;
+      height: 7px;
+      background: linear-gradient(135deg, #0f172a, #38bdf8);
+      border-radius: 2px 10px 1px 1px;
+      transform: skewX(26deg);
+    }
+
+    .nose-headlight {
+      position: absolute;
+      right: 14px;
+      bottom: 12px;
+      width: 10px;
+      height: 4px;
+      border-radius: 4px;
+      background: #ffffff;
+      box-shadow:
+        0 0 10px 3px #fef9c3,
+        0 0 24px 8px rgba(253, 224, 71, 0.65);
+    }
+
+    .headlight-cone {
+      position: absolute;
+      right: -130px;
+      bottom: 4px;
+      width: 145px;
+      height: 22px;
+      background: linear-gradient(90deg, rgba(254, 249, 195, 0.55), transparent);
+      clip-path: polygon(0 40%, 100% 0%, 100% 100%, 0 60%);
+      filter: blur(3px);
+    }
+
+    .pantograph-rig {
+      position: absolute;
+      top: -11px;
+      left: 62px;
+      width: 24px;
+      height: 11px;
+      border-top: 2px solid #cbd5e1;
+      border-left: 2px solid #64748b;
+      border-right: 2px solid #64748b;
+      transform: skewX(-28deg);
+    }
+
+    .pantograph-spark {
+      position: absolute;
+      top: -14px;
+      left: 72px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #e0f2fe;
+      box-shadow: 0 0 14px 5px #38bdf8;
+      opacity: 0;
+      animation: catenary-spark 4.8s infinite;
+    }
+
+    .foreground-tea-fields {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 9.5%;
+      background:
+        repeating-radial-gradient(
+          ellipse at 50% 100%,
+          #121d16 0px,
+          #19281e 18px,
+          #0a110d 34px
+        );
+      border-top: 2px solid rgba(132, 204, 22, 0.16);
+      z-index: 12;
+    }
+
+    .sakura-branch {
+      position: absolute;
+      top: -10px;
+      left: -20px;
+      width: 310px;
+      height: 190px;
+      pointer-events: none;
+      z-index: 16;
+    }
+
+    .branch-wood {
+      position: absolute;
+      top: 22px;
+      left: -10px;
+      width: 260px;
+      height: 7px;
+      background: #17111a;
+      border-radius: 999px;
+      transform: rotate(16deg);
+    }
+
+    .blossom-cluster {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fbcfe8 15%, #f472b6 65%, #9d174d 100%);
+      box-shadow:
+        18px 8px 0 -2px #f9a8d4,
+        -14px 10px 0 -3px #fbcfe8,
+        8px -12px 0 -2px #f472b6;
+      filter: blur(0.4px);
+    }
+
+    .bc1 { top: 24px; left: 45px;  width: 34px; height: 34px; }
+    .bc2 { top: 44px; left: 112px; width: 42px; height: 42px; }
+    .bc3 { top: 68px; left: 185px; width: 32px; height: 32px; }
+    .bc4 { top: 14px; left: 155px; width: 28px; height: 28px; }
+
+    .petals-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 18;
+    }
+
+    .petal {
+      position: absolute;
+      top: -20px;
+      width: 9px;
+      height: 6px;
+      border-radius: 10px 0 10px 0;
+      background: linear-gradient(135deg, #fce7f3, #f472b6);
+      opacity: 0.85;
+      animation: petal-fall linear infinite;
+    }
+
+    .petal:nth-child(1) { left: 12%; animation-duration: 7.5s; animation-delay: 0s; }
+    .petal:nth-child(2) { left: 26%; animation-duration: 9.2s; animation-delay: 2.1s; width: 7px; height: 5px; }
+    .petal:nth-child(3) { left: 44%; animation-duration: 8.4s; animation-delay: 4.3s; }
+    .petal:nth-child(4) { left: 67%; animation-duration: 10.1s; animation-delay: 1.4s; width: 8px; height: 5px; }
+    .petal:nth-child(5) { left: 82%; animation-duration: 7.8s; animation-delay: 3.2s; }
+    .petal:nth-child(6) { left: 91%; animation-duration: 9.6s; animation-delay: 5.5s; }
+    .petal:nth-child(7) { left: 8%; animation-duration: 8.8s; animation-delay: 1.7s; width: 7px; height: 5px; }
+    .petal:nth-child(8) { left: 34%; animation-duration: 10.4s; animation-delay: 5.1s; }
+    .petal:nth-child(9) { left: 54%; animation-duration: 7.9s; animation-delay: 2.8s; width: 8px; height: 5px; }
+    .petal:nth-child(10) { left: 73%; animation-duration: 9.5s; animation-delay: 6.2s; }
+    .petal:nth-child(11) { left: 96%; animation-duration: 8.6s; animation-delay: 4.6s; width: 7px; height: 5px; }
+    .petal:nth-child(12) { left: 18%; animation-duration: 11s; animation-delay: 7.3s; }
+
+    @keyframes train-pass {
+      0% {
+        transform: translateX(0);
+      }
+      72%, 100% {
+        transform: translateX(calc(100vw + 820px));
+      }
+    }
+
+    @keyframes catenary-spark {
+      0%, 24%, 26%, 48%, 50%, 100% {
+        opacity: 0;
+        transform: scale(0.5);
+      }
+      25%, 49% {
+        opacity: 1;
+        transform: scale(1.4);
+      }
+    }
+
+    @keyframes drift-right {
+      from { transform: translateX(0); }
+      to   { transform: translateX(calc(100vw + 700px)); }
+    }
+
+    @keyframes lenticular-hover {
+      from { transform: translateX(-52%) scaleX(0.97); }
+      to   { transform: translateX(-48%) scaleX(1.03); }
+    }
+
+    @keyframes mist-sway {
+      from { transform: translateX(-25px); }
+      to   { transform: translateX(25px); }
+    }
+
+    @keyframes rays-breathe {
+      from { opacity: 0.7; transform: scale(0.98); }
+      to   { opacity: 1;   transform: scale(1.04); }
+    }
+
+    @keyframes petal-fall {
+      0% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.9;
+      }
+      88% {
+        opacity: 0.85;
+      }
+      100% {
+        transform: translate3d(160px, 105vh, 0) rotate(540deg);
+        opacity: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .shinkansen-train, .cloud-far-1, .cloud-far-2, .lenticular-cloud,
+      .valley-mist, .sun-rays, .petal, .pantograph-spark {
+        animation: none;
+      }
+    }
