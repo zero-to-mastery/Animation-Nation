@@ -1,0 +1,305 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background: #14182b;
+}
+
+.scene {
+  position: relative;
+  width: 400px;
+  height: 300px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: linear-gradient(#232a4d, #4a3f6b);
+}
+
+.moon {
+  position: absolute;
+  top: 25px;
+  right: 40px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #ffeebb;
+  animation: glow 4s ease-in-out infinite;
+}
+
+.desk {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 60px;
+  background: #8a5a3c;
+  border-top: 6px solid #a8714d;
+}
+
+/* Laptop */
+.laptop {
+  position: absolute;
+  left: 50px;
+  bottom: 58px;
+  width: 200px;
+}
+
+.screen {
+  position: relative;
+  width: 170px;
+  height: 120px;
+  margin: 0 auto;
+  border: 6px solid #c9cfdd;
+  border-radius: 10px 10px 0 0;
+  background: #1b1f30;
+}
+
+.base {
+  width: 200px;
+  height: 10px;
+  border-radius: 2px 2px 10px 10px;
+  background: #e3e7f0;
+}
+
+/* Every line uses the same 8s loop, so the code clears together */
+.line {
+  position: absolute;
+  left: 12px;
+  height: 8px;
+  width: 0;
+  border-radius: 4px;
+}
+
+.line-1 {
+  top: 12px;
+  background: #ff7b89;
+  animation: type-1 8s linear infinite;
+}
+
+.line-2 {
+  top: 30px;
+  left: 26px;
+  background: #7bd88f;
+  animation: type-2 8s linear infinite;
+}
+
+.line-3 {
+  top: 48px;
+  left: 26px;
+  background: #6cb6ff;
+  animation: type-3 8s linear infinite;
+}
+
+.line-4 {
+  top: 66px;
+  left: 26px;
+  background: #ffd166;
+  animation: type-4 8s linear infinite;
+}
+
+.line-5 {
+  top: 84px;
+  background: #ff7b89;
+  animation: type-5 8s linear infinite;
+}
+
+.cursor {
+  position: absolute;
+  left: 78px;
+  top: 82px;
+  width: 3px;
+  height: 12px;
+  background: #ffffff;
+  opacity: 0;
+  animation: blink 8s linear infinite;
+}
+
+/* Coffee cup */
+.cup {
+  position: absolute;
+  right: 60px;
+  bottom: 58px;
+  width: 56px;
+  height: 50px;
+}
+
+.mug {
+  position: absolute;
+  width: 56px;
+  height: 50px;
+  border-top: 6px solid #5b3422;
+  border-radius: 4px 4px 18px 18px;
+  background: #f4f1ea;
+}
+
+.handle {
+  position: absolute;
+  top: 10px;
+  right: -16px;
+  width: 26px;
+  height: 26px;
+  border: 6px solid #f4f1ea;
+  border-radius: 50%;
+}
+
+.steam {
+  position: absolute;
+  bottom: 54px;
+  width: 6px;
+  height: 34px;
+  border-radius: 6px;
+  background: #ffffff;
+  opacity: 0;
+  filter: blur(3px);
+  animation: rise 3s ease-in-out infinite;
+}
+
+.steam-1 {
+  left: 10px;
+}
+
+.steam-2 {
+  left: 25px;
+  animation-delay: 1s;
+}
+
+.steam-3 {
+  left: 40px;
+  animation-delay: 2s;
+}
+
+@keyframes glow {
+  0%,
+  100% {
+    box-shadow: 0 0 15px #ffeebb;
+  }
+  50% {
+    box-shadow: 0 0 35px #ffeebb;
+  }
+}
+
+@keyframes rise {
+  0% {
+    opacity: 0;
+    transform: translate(0, 10px);
+  }
+  40% {
+    opacity: 0.6;
+    transform: translate(5px, -8px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-5px, -40px);
+  }
+}
+
+@keyframes type-1 {
+  0% {
+    width: 0;
+  }
+  12%,
+  92% {
+    width: 70px;
+  }
+  96%,
+  100% {
+    width: 0;
+  }
+}
+
+@keyframes type-2 {
+  0%,
+  12% {
+    width: 0;
+  }
+  26%,
+  92% {
+    width: 100px;
+  }
+  96%,
+  100% {
+    width: 0;
+  }
+}
+
+@keyframes type-3 {
+  0%,
+  26% {
+    width: 0;
+  }
+  38%,
+  92% {
+    width: 80px;
+  }
+  96%,
+  100% {
+    width: 0;
+  }
+}
+
+@keyframes type-4 {
+  0%,
+  38% {
+    width: 0;
+  }
+  52%,
+  92% {
+    width: 110px;
+  }
+  96%,
+  100% {
+    width: 0;
+  }
+}
+
+@keyframes type-5 {
+  0%,
+  52% {
+    width: 0;
+  }
+  62%,
+  92% {
+    width: 60px;
+  }
+  96%,
+  100% {
+    width: 0;
+  }
+}
+
+@keyframes blink {
+  0%,
+  63% {
+    opacity: 0;
+  }
+  64%,
+  69% {
+    opacity: 1;
+  }
+  70%,
+  75% {
+    opacity: 0;
+  }
+  76%,
+  81% {
+    opacity: 1;
+  }
+  82%,
+  87% {
+    opacity: 0;
+  }
+  88%,
+  92% {
+    opacity: 1;
+  }
+  93%,
+  100% {
+    opacity: 0;
+  }
+}
